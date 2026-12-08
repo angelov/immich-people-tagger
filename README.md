@@ -13,6 +13,17 @@ A small web app for browsing [Immich](https://immich.app) photos on a phone or a
 - **New since last tag:** the app remembers, per user, the newest photo that user has tagged. This view lists only the photos taken after it, so you can come back later and go through the new photos only.
 - The page address follows what you look at (`/<user>/<album>/<photo>`), so a refresh or a bookmark opens the same photo.
 
+## Screenshots
+
+<p>
+  <img src="docs/screenshots/1-users.png" width="200" alt="User picker">
+  <img src="docs/screenshots/2-grid.png" width="200" alt="Photo grid grouped by month and day">
+  <img src="docs/screenshots/3-viewer.png" width="200" alt="Photo viewer with tagged faces in white and a detected face in yellow">
+  <img src="docs/screenshots/4-picker.png" width="200" alt="Who is this? list of people">
+</p>
+
+User picker, photo grid, photo viewer with tagged (white) and detected (yellow) faces, and the "Who is this?" list. The photos and names are made up for these screenshots.
+
 ## Requirements
 
 - Docker with the Compose plugin.
@@ -73,6 +84,7 @@ A small web app for browsing [Immich](https://immich.app) photos on a phone or a
 | `docker-compose.yml` | Port, `.env`, the `data/` volume and the Immich network. |
 | `.env` | API keys and addresses. **Private: do not share or commit it.** |
 | `data/state.json` | Per-user app data: the newest tagged photo of each user. |
+| `docs/screenshots/` | Screenshots for this README, taken with made-up photos and names. |
 
 ## How tags are saved
 
