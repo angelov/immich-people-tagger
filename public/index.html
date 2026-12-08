@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111317">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Family Photos</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<!-- Screen 1: choose user -->
+<section id="login" class="screen" hidden>
+  <h1>Who's looking?</h1>
+  <div id="userList" class="users"></div>
+</section>
+
+<!-- Screen 2: albums + photos -->
+<section id="gallery" class="screen" hidden>
+  <header class="bar">
+    <button id="switchUser" class="avatar" title="Switch user"></button>
+    <select id="albumSelect" aria-label="Album"></select>
+    <button id="orderBtn" class="orderbtn"></button>
+    <span id="count" class="count"></span>
+  </header>
+  <p id="newBanner" class="newbanner" hidden></p>
+  <main id="grid" class="grid"></main>
+  <div id="sentinel" class="sentinel"></div>
+  <p id="status" class="status"></p>
+</section>
+
+<!-- Viewer -->
+<div id="viewer" class="viewer" hidden>
+  <div class="vtools">
+    <button id="vDetect" class="detectbtn" hidden>Detect faces</button>
+    <button id="vAdd" class="detectbtn addbtn" hidden>+ Add face</button>
+  </div>
+  <button id="vClose" class="vbtn close" aria-label="Close">✕</button>
+  <button id="vPrev" class="vbtn prev" aria-label="Previous">‹</button>
+  <button id="vNext" class="vbtn next" aria-label="Next">›</button>
+  <div id="vStage" class="stage"></div>
+  <div class="vbottom">
+    <div id="vNote" class="vnote" hidden></div>
+    <div id="vPeople" class="vpeople"></div>
+    <a id="vInfo" class="vinfo" target="_blank" rel="noopener" title="Open in Immich"></a>
+  </div>
+</div>
+<!-- Who is this? -->
+<div id="picker" class="picker" hidden>
+  <div class="sheet" role="dialog" aria-label="Choose person">
+    <div class="sheethead">
+      <canvas id="pickFace" class="pickface" width="64" height="64"></canvas>
+      <input id="pickSearch" type="search" placeholder="Who is this?" autocomplete="off">
+      <button id="pickClose" class="pickx" aria-label="Close">✕</button>
+    </div>
+    <button id="pickRemove" class="pickclear" hidden>Remove this box</button>
+    <div id="pickList" class="picklist"></div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" hidden>
+  <span id="toastText"></span>
+  <button id="toastUndo" class="undo" hidden>Undo</button>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

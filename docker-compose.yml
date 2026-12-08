@@ -1,0 +1,20 @@
+services:
+  family-photos:
+    build: .
+    image: immich-people-tagger:latest
+    container_name: immich-people-tagger
+    restart: unless-stopped
+    ports:
+      - "8091:3000"
+    # IMMICH_URL and IMMICH_KEY_<NAME>=<api key> for each user live in .env
+    env_file: .env
+    # Per-user app data (last tagged photo)
+    volumes:
+      - ./data:/data
+    networks:
+      - immich
+
+networks:
+  immich:
+    name: immich_default
+    external: true

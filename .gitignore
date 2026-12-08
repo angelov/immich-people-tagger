@@ -1,0 +1,9 @@
+# Secrets: API keys live in .env (and any .env.* variant), never in git.
+.env
+.env.*
+!.env.example
+
+# Per-user app data
+data/
+
+node_modules
