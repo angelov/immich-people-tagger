@@ -2,6 +2,8 @@
 
 A small web app for browsing [Immich](https://immich.app) photos on a phone or a computer and tagging people in them. It runs in Docker next to Immich.
 
+> **Note:** This project is entirely vibe coded. Claude, an AI assistant, wrote all of the code, and none of it was written or reviewed line by line by hand. The app changes face tags in your Immich library, so use it at your own risk.
+
 - **Pick a user** on the first screen. Each user has their own Immich API key.
 - **Choose what to browse:** *New since last tag*, *All photos*, *Not in any album*, or any album the user owns or that is shared with them.
 - **Grid of thumbnails** grouped by month, with a label where each day starts, *oldest first* by default (the button in the top bar switches to newest first). Photos load in batches of 120 as you scroll, and a thumbnail is fetched only when it comes into view.
