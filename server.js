@@ -67,6 +67,13 @@ async function albums(key) {
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
+// Immich user id behind each API key (cached), to keep only that user's own photos.
+const meIds = new Map();
+async function myId(key) {
+  if (!meIds.has(key)) meIds.set(key, immich(key, '/api/users/me').then((u) => u.id).catch((e) => { meIds.delete(key); throw e; }));
+  return meIds.get(key);
+}
+
 async function assets(key, user, album, page, order) {
   const body = { page, size: PAGE_SIZE, order: order === 'asc' ? 'asc' : 'desc', withDeleted: false };
   let skipId = null;
@@ -81,10 +88,20 @@ async function assets(key, user, album, page, order) {
     if (!UUID.test(album)) throw Object.assign(new Error('bad album'), { status: 400 });
     body.albumIds = [album];
   }
-  const r = await immich(key, '/api/search/metadata', { method: 'POST', body: JSON.stringify(body) });
+  // Shared albums also hold other people's photos, which this user cannot tag: skip them.
+  // Search has no owner filter, so filter each page, and read on past pages with none left.
+  const me = await myId(key);
+  let items = [];
+  let nextPage = page;
+  for (let i = 0; i < 20 && nextPage && !items.length; i++) {
+    body.page = nextPage;
+    const r = await immich(key, '/api/search/metadata', { method: 'POST', body: JSON.stringify(body) });
+    nextPage = r.assets.nextPage ? Number(r.assets.nextPage) : null;
+    items = r.assets.items.filter((a) => a.ownerId === me && a.id !== skipId);
+  }
   return {
-    nextPage: r.assets.nextPage ? Number(r.assets.nextPage) : null,
-    items: r.assets.items.filter((a) => a.id !== skipId).map((a) => ({
+    nextPage,
+    items: items.map((a) => ({
       id: a.id,
       type: a.type,
       w: a.width, h: a.height,

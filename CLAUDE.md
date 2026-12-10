@@ -30,6 +30,7 @@ On a machine without Immich's Docker network, set `IMMICH_URL=http://<immich hos
 ## Immich quirks (v3.4)
 
 - `search/metadata` items have `duration` in **milliseconds (number)**, not `"H:MM:SS"`. A wrong assumption here once crashed the grid and silently skipped whole pages.
+- `search/metadata` with `albumIds` of a shared album returns every member's assets and has no owner filter. Only the owner can add faces, so `assets()` keeps items whose `ownerId` matches `GET /api/users/me`, and reads on past pages that end up empty.
 - `POST /api/faces` returns nothing. The new face id is found by comparing `GET /api/faces?id=<asset>` before and after.
 - `DELETE /api/faces/<id>` needs a body `{force}`: `false` is a soft delete, `true` removes the face. Undo uses `true` and only for `sourceType: "manual"` faces. The server checks this, so ML faces are never deleted.
 - `PUT /api/faces/<personId>` with body `{id: faceId}` reassigns a face.

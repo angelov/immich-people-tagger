@@ -5,7 +5,7 @@ A small web app for browsing [Immich](https://immich.app) photos on a phone or a
 > **Note:** This project is entirely vibe coded. Claude, an AI assistant, wrote all of the code, and none of it was written or reviewed line by line by hand. The app changes face tags in your Immich library, so use it at your own risk.
 
 - **Pick a user** on the first screen. Each user has their own Immich API key.
-- **Choose what to browse:** *New since last tag*, *All photos*, *Not in any album*, or any album the user owns or that is shared with them.
+- **Choose what to browse:** *New since last tag*, *All photos*, *Not in any album*, or any album the user owns or that is shared with them. Only the user's own photos are listed, because Immich lets only a photo's owner add faces; in a shared album the other members' photos are left out (the count next to the album name still includes them).
 - **Grid of thumbnails** grouped by month, with a label where each day starts, *oldest first* by default (the button in the top bar switches to newest first). Photos load in batches of 120 as you scroll, and a thumbnail is fetched only when it comes into view.
 - **Photo viewer:** swipe or use the arrow keys to move between photos, swipe down or press back to close. Pinch or double-tap to zoom (only the photo zooms, not the page). The date and file name at the bottom link to the photo in Immich.
 - **People tagged in Immich** show as white boxes with names. Tap a box to move that face to another person (with Undo).
@@ -103,5 +103,5 @@ There is no login. Anyone who can open the app can browse every configured user'
 
 - **The first screen shows no users:** `.env` has no `IMMICH_KEY_...` lines, or the container was not restarted after changing them.
 - **"Could not load albums" / 502 errors:** the container cannot reach Immich. Check `IMMICH_URL` and the network name, then look at `docker logs immich-people-tagger`.
-- **"Could not save tag":** the message shows Immich's reason. A common one is tagging a photo that belongs to another user in a shared album, because only the owner can add faces.
+- **"Could not save tag":** the message shows Immich's reason.
 - **Face detection says "Detection failed":** the browser could not load the detector. Rebuild the image (`docker compose up -d --build`) and reload the page.
