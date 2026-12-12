@@ -1,8 +1,11 @@
 # Immich People Tagger
 
-A small web app for browsing [Immich](https://immich.app) photos on a phone or a computer and tagging people in them. It runs in Docker next to Immich.
+> [!CAUTION]
+> This project is entirely vibe coded. Claude, an AI assistant, wrote all of the code, and none of it was written or reviewed line by line by hand. The app changes face tags in your Immich library, so use it at your own risk.
+>
+> The app does the job I need it for. I will update it only when I need something new myself. Please do not open issues or pull requests, because they will not be reviewed. If you want to change the app, feel free to fork it and make the changes there.
 
-> **Note:** This project is entirely vibe coded. Claude, an AI assistant, wrote all of the code, and none of it was written or reviewed line by line by hand. The app changes face tags in your Immich library, so use it at your own risk.
+A small web app for browsing [Immich](https://immich.app) photos on a phone or a computer and tagging people in them. It runs in Docker next to Immich.
 
 - **Pick a user** on the first screen. Each user has their own Immich API key.
 - **Choose what to browse:** *New since last tag*, *All photos*, *Not in any album*, or any album the user owns or that is shared with them. Only the user's own photos are listed, because Immich lets only a photo's owner add faces; in a shared album the other members' photos are left out (the count next to the album name still includes them).
