@@ -108,3 +108,7 @@ There is no login. Anyone who can open the app can browse every configured user'
 - **"Could not load albums" / 502 errors:** the container cannot reach Immich. Check `IMMICH_URL` and the network name, then look at `docker logs immich-people-tagger`.
 - **"Could not save tag":** the message shows Immich's reason.
 - **Face detection says "Detection failed":** the browser could not load the detector. Rebuild the image (`docker compose up -d --build`) and reload the page.
+
+---
+
+An independent tool for Immich. Not affiliated with or endorsed by the Immich team or FUTO.
